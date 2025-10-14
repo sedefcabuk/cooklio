@@ -76,8 +76,8 @@ const midnightTheme = {
 };
 
 const redTheme = {
-  primary: "#F50808FF",
-  background: "#EEE3E3FF",
+  primary: "#E52F2F",
+  background: "#F9F8F8FF",
   text: "#FF0000FF",
   border: "#E07371FF",
   white: "#FFFFFF",

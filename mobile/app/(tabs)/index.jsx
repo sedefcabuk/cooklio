@@ -101,21 +101,21 @@ const HomeScreen = () => {
       >
         <View style={homeStyles.welcomeSection}>
           <Image
-            source={require("../../assets/images/lamb.png ")}
+            source={require("../../assets/images/lamb.png")}
             style={{
               width: 100,
               height: 100,
             }}
           />
           <Image
-            source={require("../../assets/images/pasta.png ")}
+            source={require("../../assets/images/pasta.png")}
             style={{
               width: 100,
               height: 100,
             }}
           />
           <Image
-            source={require("../../assets/images/chicken.png ")}
+            source={require("../../assets/images/chicken.png")}
             style={{
               width: 100,
               height: 100,

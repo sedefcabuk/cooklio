@@ -10,6 +10,8 @@ import { Image } from "expo-image";
 import { Ionicons } from "@expo/vector-icons";
 import { COLORS } from "../../constants/colors";
 import { WebView } from "react-native-webview";
+import { useRouter } from "expo-router";
+import { LinearGradient } from "expo-linear-gradient";
 
 const RecipeDetailScreen = () => {
   const { id: recipeId } = useLocalSearchParams();
@@ -60,7 +62,7 @@ const RecipeDetailScreen = () => {
   const getYouTubeEmbedUrl = (url) => {
     // example url: https://www.youtube.com/watch?v=cH4E_t3m3xM&list=RDcH4E_t3m3xM&start_radio=1
     const videoId = url.split("v=")[1];
-    return `https://"www.youtube.com/embed/${videoId}`;
+    return `https://www.youtube.com/embed/${videoId}`;
   };
 
   const handleToggleSave = async () => {
@@ -183,7 +185,9 @@ const RecipeDetailScreen = () => {
               >
                 <Ionicons name="people" size={20} color={COLORS.white} />
               </LinearGradient>
-              <Text style={recipeDetailStyles.statValue}>{recipe.serving}</Text>
+              <Text style={recipeDetailStyles.statValue}>
+                {recipe.servings}
+              </Text>
               <Text style={recipeDetailStyles.statLabel}>Servings</Text>
             </View>
           </View>
@@ -203,7 +207,7 @@ const RecipeDetailScreen = () => {
               <View style={recipeDetailStyles.videoCard}>
                 <WebView
                   style={recipeDetailStyles.webview}
-                  source={{ url: getYouTubeEmbedUrl(recipe.youtubeUrl) }}
+                  source={{ uri: getYouTubeEmbedUrl(recipe.youtubeUrl) }}
                   allowsFullscreenVideo
                   mediaPlaybackRequiresUserAction={true}
                 />
@@ -213,7 +217,7 @@ const RecipeDetailScreen = () => {
           <View style={recipeDetailStyles.sectionContainer}>
             <View style={recipeDetailStyles.sectionTitleRow}>
               <LinearGradient
-                colors={[COLORS.primary + "80", COLORS.primary]}
+                colors={["#50DCE3FF", "#7AAEAEFF"]}
                 style={recipeDetailStyles.sectionIcon}
               >
                 <Ionicons name="list" size={16} color={COLORS.white} />
@@ -305,7 +309,7 @@ const RecipeDetailScreen = () => {
               colors={[COLORS.primary + "CC", COLORS.primary]}
               style={recipeDetailStyles.buttonGradient}
             >
-              <IonIcons name="heart" size={20} color={COLORS.white} />
+              <Ionicons name="heart" size={20} color={COLORS.white} />
               <Text style={recipeDetailStyles.buttonText}>
                 {isSaved ? "Remove From Favorites" : "Add To Favorites"}
               </Text>

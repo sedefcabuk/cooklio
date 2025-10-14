@@ -54,7 +54,24 @@ const SignUpScreen = () => {
       setPendingVerification(true);
     } catch (err) {
       console.log("Signup error:", JSON.stringify(err, null, 2));
-      Alert.alert("Error", JSON.stringify(err));
+      const message =
+        err?.errors?.[0]?.longMessage || err?.message || "An error occurred";
+
+      if (message.includes("username") && message.includes("already taken")) {
+        Alert.alert(
+          "Error",
+          "This username is already taken. Please choose another."
+        );
+        return;
+      }
+      if (message.includes("email") && message.includes("already registered")) {
+        Alert.alert(
+          "Error",
+          "This email is already registered. Please use another."
+        );
+        return;
+      }
+      Alert.alert("Error", message);
     } finally {
       setLoading(false);
     }
